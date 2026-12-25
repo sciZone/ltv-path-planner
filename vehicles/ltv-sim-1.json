@@ -1,0 +1,877 @@
+{
+ "format": 2,
+ "type": "surface",
+ "id": "ltv-sim-1",
+ "name": "Simulated LTV",
+ "revision": 4,
+ "simulated": true,
+ "maker": "sci_Zone",
+ "model": "Simulated LTV",
+ "handling": "Simulated vehicle with made-up and public values",
+ "changes": [
+  {
+   "revision": 4,
+   "date": "2026-12-24",
+   "by": "Claude",
+   "why": "Format 2. Adds sensors, mass properties and defaults. The mass is that of the simulator's model, 861.7 kg, instead of 850 kg."
+  }
+ ],
+ "size": {
+  "front_m": 1.6,
+  "rear_m": 1.6,
+  "width_m": 2.8,
+  "height_m": 2.5,
+  "mass_kg": 861.7
+ },
+ "mass_properties": [
+  {
+   "configuration": "no payload",
+   "mass_kg": 861.7,
+   "center_of_mass_m": [
+    0.0,
+    0.0,
+    -0.063
+   ],
+   "ixx": 524.2,
+   "iyy": 766.5,
+   "izz": 1211.8,
+   "ixy": 0.0,
+   "ixz": 0.1,
+   "iyz": 0.0,
+   "about": "center_of_mass"
+  }
+ ],
+ "power": {
+  "battery_wh": 8712,
+  "battery_v": 36,
+  "min_battery_pct": 40,
+  "electronics_w": 150
+ },
+ "radios": [
+  {
+   "id": "radio.local",
+   "name": "Local radio",
+   "talks_to": "The lander",
+   "range_m": 1000,
+   "antenna_height_m": 2.5,
+   "lost_after_s": 3
+  }
+ ],
+ "defaults": {
+  "lane_widths": 2
+ },
+ "surface": {
+  "wheelbase_m": 2.2,
+  "track_m": 2.5,
+  "ground_clearance_m": 0.5,
+  "center_height_m": 0.75,
+  "wheel_radius_m": 0.4,
+  "wheels_driven": 4,
+  "can_reverse": true,
+  "can_turn_in_place": true,
+  "cruise_m_s": 0.5,
+  "careful_m_s": 0.3,
+  "reverse_m_s": 0.2,
+  "max_speed_m_s": 1.0,
+  "turn_deg_s": 15,
+  "braking_m_s2": 0.15,
+  "command_timeout_s": 0.5,
+  "max_tilt_deg": 15,
+  "lean_per_slope": 1.2,
+  "turn_slope_deg": 3,
+  "max_step_m": 0.1,
+  "clearance_m": 0.5,
+  "boulder_height_m": 0.5,
+  "boulder_clearance_m": 1.0,
+  "overhead_clearance_m": 0.5,
+  "rock_stop_m": 5.0,
+  "dark_stay_min": 240,
+  "rolling": 0.15,
+  "efficiency": 0.6,
+  "scrub_m": 0.595,
+  "best_error_m": 0.1,
+  "drift_pct": 1.5
+ },
+ "sensor_models": {
+  "navigation-camera": {
+   "kind": "camera",
+   "rate_hz": 20,
+   "picture_px": [
+    640,
+    480
+   ],
+   "fov_across_deg": 60.0,
+   "noise": 0.005,
+   "near_m": 0.1
+  },
+  "hazard-camera": {
+   "kind": "camera",
+   "rate_hz": 5,
+   "picture_px": [
+    320,
+    240
+   ],
+   "fov_across_deg": 114.592,
+   "noise": 0.007,
+   "near_m": 0.05
+  },
+  "front-lidar": {
+   "kind": "lidar",
+   "rate_hz": 10,
+   "channels": 16,
+   "points_per_turn": 480,
+   "fov_across_deg": 120.0,
+   "fov_up_deg": 30.0,
+   "range_min_m": 0.3,
+   "range_max_m": 25,
+   "range_error_m": 0.01
+  },
+  "mast-lidar": {
+   "kind": "lidar",
+   "rate_hz": 2,
+   "channels": 64,
+   "points_per_turn": 1024,
+   "fov_across_deg": 360.0,
+   "fov_up_deg": 45.0,
+   "range_min_m": 0.3,
+   "range_max_m": 100,
+   "range_error_m": 0.01
+  },
+  "imu": {
+   "kind": "imu",
+   "rate_hz": 100,
+   "rotation_noise_rad_s": 0.0005,
+   "acceleration_noise_m_s2": 0.005,
+   "bias_deg_h": 10,
+   "bias_wander_deg_h_sqrt_h": 3,
+   "random_walk_deg_sqrt_h": 0.15,
+   "scale_error": 0.0005
+  },
+  "star-tracker": {
+   "kind": "star_tracker",
+   "rate_hz": 5,
+   "error_across_arcsec": 10,
+   "error_about_arcsec": 60,
+   "sun_angle_min_deg": 45,
+   "turn_max_deg_s": 3
+  },
+  "wheel-odometry": {
+   "kind": "wheel_odometry",
+   "rate_hz": 30
+  },
+  "contact": {
+   "kind": "contact",
+   "rate_hz": 50
+  }
+ },
+ "sensors": [
+  {
+   "id": "odom",
+   "name": "Wheel odometry",
+   "model": "wheel-odometry",
+   "mount": {
+    "position_m": [
+     0,
+     0,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "driving",
+    "position"
+   ]
+  },
+  {
+   "id": "imu",
+   "name": "IMU",
+   "model": "imu",
+   "mount": {
+    "position_m": [
+     0,
+     0,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "driving",
+    "position"
+   ]
+  },
+  {
+   "id": "star_tracker",
+   "name": "Star tracker",
+   "model": "star-tracker",
+   "mount": {
+    "position_m": [
+     -0.62,
+     0,
+     1.62
+    ],
+    "angles_deg": [
+     0.0,
+     -39.998,
+     90.0
+    ]
+   },
+   "used_for": [
+    "position"
+   ],
+   "mount_error_deg": 0.02
+  },
+  {
+   "id": "lidar",
+   "name": "Lidar",
+   "model": "front-lidar",
+   "mount": {
+    "position_m": [
+     1.55,
+     0,
+     0.25
+    ],
+    "angles_deg": [
+     0.0,
+     5.002,
+     0.0
+    ]
+   },
+   "used_for": [
+    "hazards",
+    "position"
+   ]
+  },
+  {
+   "id": "mast_lidar",
+   "name": "Mast lidar",
+   "model": "mast-lidar",
+   "mount": {
+    "position_m": [
+     1.18,
+     0,
+     1.65
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "position"
+   ]
+  },
+  {
+   "id": "nav_left",
+   "name": "Nav left camera",
+   "model": "navigation-camera",
+   "mount": {
+    "position_m": [
+     1.25,
+     0.2,
+     1.3
+    ],
+    "angles_deg": [
+     0.0,
+     14.897,
+     0.0
+    ]
+   },
+   "used_for": [
+    "view",
+    "hazards"
+   ]
+  },
+  {
+   "id": "nav_right",
+   "name": "Nav right camera",
+   "model": "navigation-camera",
+   "mount": {
+    "position_m": [
+     1.25,
+     -0.2,
+     1.3
+    ],
+    "angles_deg": [
+     0.0,
+     14.897,
+     0.0
+    ]
+   },
+   "used_for": [
+    "view"
+   ]
+  },
+  {
+   "id": "front_left",
+   "name": "Front left camera",
+   "model": "hazard-camera",
+   "mount": {
+    "position_m": [
+     1.52,
+     0.45,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     34.377,
+     0.0
+    ]
+   },
+   "used_for": [
+    "hazards",
+    "overhead"
+   ]
+  },
+  {
+   "id": "front_right",
+   "name": "Front right camera",
+   "model": "hazard-camera",
+   "mount": {
+    "position_m": [
+     1.52,
+     -0.45,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     34.377,
+     0.0
+    ]
+   },
+   "used_for": [
+    "hazards",
+    "overhead"
+   ]
+  },
+  {
+   "id": "side_left",
+   "name": "Side left camera",
+   "model": "hazard-camera",
+   "mount": {
+    "position_m": [
+     -0.62,
+     0.78,
+     1.3
+    ],
+    "angles_deg": [
+     0.0,
+     48.701,
+     90.0
+    ]
+   },
+   "used_for": [
+    "overhead"
+   ]
+  },
+  {
+   "id": "side_right",
+   "name": "Side right camera",
+   "model": "hazard-camera",
+   "mount": {
+    "position_m": [
+     -0.62,
+     -0.78,
+     1.3
+    ],
+    "angles_deg": [
+     0.0,
+     48.701,
+     -90.0
+    ]
+   },
+   "used_for": [
+    "overhead"
+   ]
+  },
+  {
+   "id": "rear_left",
+   "name": "Rear left camera",
+   "model": "hazard-camera",
+   "mount": {
+    "position_m": [
+     -1.52,
+     0.45,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     34.377,
+     180.0
+    ]
+   },
+   "used_for": [
+    "hazards",
+    "overhead"
+   ]
+  },
+  {
+   "id": "rear_right",
+   "name": "Rear right camera",
+   "model": "hazard-camera",
+   "mount": {
+    "position_m": [
+     -1.52,
+     -0.45,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     34.377,
+     180.0
+    ]
+   },
+   "used_for": [
+    "hazards",
+    "overhead"
+   ]
+  },
+  {
+   "id": "contact_body",
+   "name": "Contact, body",
+   "model": "contact",
+   "mount": {
+    "position_m": [
+     0,
+     0,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "hazards"
+   ]
+  },
+  {
+   "id": "contact_front_left",
+   "name": "Contact, front left wheel",
+   "model": "contact",
+   "mount": {
+    "position_m": [
+     1.1,
+     1.25,
+     -0.35
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "hazards"
+   ]
+  },
+  {
+   "id": "contact_front_right",
+   "name": "Contact, front right wheel",
+   "model": "contact",
+   "mount": {
+    "position_m": [
+     1.1,
+     -1.25,
+     -0.35
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "hazards"
+   ]
+  },
+  {
+   "id": "contact_rear_left",
+   "name": "Contact, rear left wheel",
+   "model": "contact",
+   "mount": {
+    "position_m": [
+     -1.1,
+     1.25,
+     -0.35
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "hazards"
+   ]
+  },
+  {
+   "id": "contact_rear_right",
+   "name": "Contact, rear right wheel",
+   "model": "contact",
+   "mount": {
+    "position_m": [
+     -1.1,
+     -1.25,
+     -0.35
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "hazards"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "lights.head",
+   "name": "Headlights",
+   "power_w": 60,
+   "actions": [
+    {
+     "id": "on",
+     "name": "Turn on",
+     "where": "stop",
+     "planned_s": 1,
+     "stays_on": true
+    },
+    {
+     "id": "off",
+     "name": "Turn off",
+     "where": "stop",
+     "planned_s": 1
+    }
+   ]
+  },
+  {
+   "id": "lights.port",
+   "name": "Port lights",
+   "power_w": 20,
+   "actions": [
+    {
+     "id": "on",
+     "name": "Turn on",
+     "where": "stop",
+     "planned_s": 1,
+     "stays_on": true
+    },
+    {
+     "id": "off",
+     "name": "Turn off",
+     "where": "stop",
+     "planned_s": 1
+    }
+   ]
+  },
+  {
+   "id": "lights.starboard",
+   "name": "Starboard lights",
+   "power_w": 20,
+   "actions": [
+    {
+     "id": "on",
+     "name": "Turn on",
+     "where": "stop",
+     "planned_s": 1,
+     "stays_on": true
+    },
+    {
+     "id": "off",
+     "name": "Turn off",
+     "where": "stop",
+     "planned_s": 1
+    }
+   ]
+  },
+  {
+   "id": "lights.side",
+   "name": "Port and starboard lights",
+   "parts": [
+    "lights.port",
+    "lights.starboard"
+   ],
+   "actions": [
+    {
+     "id": "on",
+     "name": "Turn on",
+     "where": "stop",
+     "planned_s": 1,
+     "stays_on": true
+    },
+    {
+     "id": "off",
+     "name": "Turn off",
+     "where": "stop",
+     "planned_s": 1
+    }
+   ]
+  },
+  {
+   "id": "lights.rear",
+   "name": "Rear lights",
+   "power_w": 40,
+   "on_in_reverse": true,
+   "actions": [
+    {
+     "id": "on",
+     "name": "Turn on",
+     "where": "stop",
+     "planned_s": 1,
+     "stays_on": true
+    },
+    {
+     "id": "off",
+     "name": "Turn off",
+     "where": "stop",
+     "planned_s": 1
+    }
+   ]
+  },
+  {
+   "id": "link.earth",
+   "name": "Earth link",
+   "power_w": 0,
+   "actions": [
+    {
+     "id": "send_report",
+     "name": "Send a report",
+     "where": "stop",
+     "planned_s": 10
+    }
+   ]
+  },
+  {
+   "id": "operator",
+   "name": "Operator",
+   "power_w": 0,
+   "actions": [
+    {
+     "id": "wait_for_go",
+     "name": "Wait for a go",
+     "where": "stop",
+     "planned_s": 60,
+     "timeout_s": 600,
+     "needs_go": true
+    }
+   ]
+  },
+  {
+   "id": "navigation",
+   "name": "Navigation",
+   "power_w": 0,
+   "actions": [
+    {
+     "id": "correct_position",
+     "name": "Correct the position",
+     "where": "stop",
+     "planned_s": 30,
+     "timeout_s": 120
+    }
+   ]
+  },
+  {
+   "id": "drill.1",
+   "name": "Drill",
+   "power_w": 500,
+   "planned_only": true,
+   "actions": [
+    {
+     "id": "collect_sample",
+     "name": "Collect a sample",
+     "where": "stop",
+     "planned_s": 900,
+     "needs_go": true,
+     "values": [
+      {
+       "id": "depth_m",
+       "name": "Depth",
+       "unit": "m",
+       "default": 0.5,
+       "min": 0.1,
+       "max": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spectrometer.1",
+   "name": "Spectrometer",
+   "power_w": 30,
+   "planned_only": true,
+   "actions": [
+    {
+     "id": "read_point",
+     "name": "Read the surface here",
+     "where": "stop",
+     "planned_s": 60
+    },
+    {
+     "id": "start_scan",
+     "end_action": "stop_scan",
+     "name": "Read the surface while driving",
+     "where": "segment",
+     "speed_m_s": 0.2,
+     "path_accuracy_m": 0.5,
+     "values": [
+      {
+       "id": "every_m",
+       "name": "One reading every",
+       "unit": "m",
+       "default": 1.0,
+       "min": 0.1,
+       "max": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trencher.1",
+   "name": "Trencher",
+   "power_w": 800,
+   "planned_only": true,
+   "actions": [
+    {
+     "id": "start_trench",
+     "end_action": "stop_trench",
+     "name": "Dig a trench",
+     "where": "segment",
+     "speed_m_s": 0.05,
+     "path_accuracy_m": 0.1,
+     "straight": true,
+     "needs_go": true,
+     "values": [
+      {
+       "id": "depth_m",
+       "name": "Depth",
+       "unit": "m",
+       "default": 0.2,
+       "min": 0.05,
+       "max": 0.5
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "basis": {
+  "size.*": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "mass_properties.*": {
+   "label": "data sheet",
+   "source": "Added up from the parts of the simulator's model, models/ltv/model.sdf"
+  },
+  "power.battery_wh": {
+   "label": "guessed",
+   "source": "The size of the Apollo Lunar Roving Vehicle's batteries, 242 Ah at 36 V"
+  },
+  "power.battery_v": {
+   "label": "guessed",
+   "source": "The size of the Apollo Lunar Roving Vehicle's batteries, 242 Ah at 36 V"
+  },
+  "power.*": {
+   "label": "guessed",
+   "source": "Claude's assumption, to be confirmed"
+  },
+  "radios.*": {
+   "label": "guessed",
+   "source": "Claude's assumption, to be confirmed"
+  },
+  "radios.0.antenna_height_m": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "defaults.lane_widths": {
+   "label": "guessed",
+   "source": "About twice the width of the vehicle, as asked for"
+  },
+  "surface.wheelbase_m": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.track_m": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.ground_clearance_m": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.center_height_m": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.wheel_radius_m": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.wheels_driven": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.max_speed_m_s": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.can_reverse": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.can_turn_in_place": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "surface.command_timeout_s": {
+   "label": "data sheet",
+   "source": "The drive program, scripts/ltv_drive.py"
+  },
+  "surface.lean_per_slope": {
+   "label": "guessed",
+   "source": "Seen in test drives in the simulator"
+  },
+  "surface.*": {
+   "label": "guessed",
+   "source": "Claude's assumption, to be confirmed"
+  },
+  "sensor_models.imu.*": {
+   "label": "estimated",
+   "source": "scripts/ltv_imu.py and the simulator's model"
+  },
+  "sensor_models.star-tracker.*": {
+   "label": "estimated",
+   "source": "scripts/ltv_star_tracker.py"
+  },
+  "sensor_models.*": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "sensors.star_tracker.mount_error_deg": {
+   "label": "estimated",
+   "source": "scripts/ltv_star_tracker.py"
+  },
+  "sensors.*": {
+   "label": "data sheet",
+   "source": "The simulator's model, models/ltv/model.sdf"
+  },
+  "items.*": {
+   "label": "guessed",
+   "source": "Claude's assumption, to be confirmed"
+  }
+ }
+}

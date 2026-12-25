@@ -1,0 +1,164 @@
+{
+ "format": 1,
+ "id": "ltv-sim-1",
+ "revision": 3,
+ "name": "Simulated LTV",
+ "guessed": [
+  "limits.max_tilt_deg",
+  "limits.lean_per_slope",
+  "limits.dark_stay_min",
+  "limits.max_step_m",
+  "limits.turn_slope_deg",
+  "limits.clearance_m",
+  "limits.boulder_height_m",
+  "limits.boulder_clearance_m",
+  "limits.overhead_clearance_m",
+  "limits.min_battery_pct",
+  "speeds.cruise_m_s",
+  "speeds.careful_m_s",
+  "speeds.reverse_m_s",
+  "speeds.turn_deg_s",
+  "power.electronics_w",
+  "power.rolling",
+  "power.efficiency",
+  "power.scrub_n_m",
+  "radio.range_m",
+  "lane.widths",
+  "position.best_error_m",
+  "position.drift_pct",
+  "power.battery_wh",
+  "power.weight_n",
+  "items.*.actions.*.path_accuracy_m",
+  "items.*.power_w",
+  "items.*.actions.*.planned_s"
+ ],
+ "size": {
+  "front_m": 1.6,
+  "rear_m": 1.6,
+  "width_m": 2.8,
+  "height_m": 2.5,
+  "wheelbase_m": 2.2,
+  "track_m": 2.5,
+  "ground_clearance_m": 0.5
+ },
+ "moves": {
+  "can_reverse": true,
+  "can_turn_in_place": true
+ },
+ "limits": {
+  "max_tilt_deg": 15,
+  "lean_per_slope": 1.2,
+  "dark_stay_min": 240,
+  "max_step_m": 0.1,
+  "turn_slope_deg": 3,
+  "clearance_m": 0.5,
+  "boulder_height_m": 0.5,
+  "boulder_clearance_m": 1.0,
+  "overhead_clearance_m": 0.5,
+  "min_battery_pct": 40
+ },
+ "speeds": {
+  "cruise_m_s": 0.5,
+  "careful_m_s": 0.3,
+  "reverse_m_s": 0.2,
+  "turn_deg_s": 15
+ },
+ "power": {
+  "battery_wh": 8712,
+  "weight_n": 1377,
+  "electronics_w": 150,
+  "rolling": 0.15,
+  "efficiency": 0.6,
+  "scrub_n_m": 819
+ },
+ "radio": {
+  "range_m": 1000,
+  "antenna_height_m": 2.5
+ },
+ "lane": {
+  "widths": 2
+ },
+ "position": {
+  "best_error_m": 0.1,
+  "drift_pct": 1.5
+ },
+ "items": [
+  {
+   "id": "lights.head", "name": "Headlights", "power_w": 60,
+   "actions": [
+    {"id": "on", "name": "Turn on", "where": "stop", "planned_s": 1, "stays_on": true},
+    {"id": "off", "name": "Turn off", "where": "stop", "planned_s": 1}
+   ]
+  },
+  {
+   "id": "lights.port", "name": "Port lights", "power_w": 20,
+   "actions": [
+    {"id": "on", "name": "Turn on", "where": "stop", "planned_s": 1, "stays_on": true},
+    {"id": "off", "name": "Turn off", "where": "stop", "planned_s": 1}
+   ]
+  },
+  {
+   "id": "lights.starboard", "name": "Starboard lights", "power_w": 20,
+   "actions": [
+    {"id": "on", "name": "Turn on", "where": "stop", "planned_s": 1, "stays_on": true},
+    {"id": "off", "name": "Turn off", "where": "stop", "planned_s": 1}
+   ]
+  },
+  {
+   "id": "lights.side", "name": "Port and starboard lights", "parts": ["lights.port", "lights.starboard"],
+   "actions": [
+    {"id": "on", "name": "Turn on", "where": "stop", "planned_s": 1, "stays_on": true},
+    {"id": "off", "name": "Turn off", "where": "stop", "planned_s": 1}
+   ]
+  },
+  {
+   "id": "lights.rear", "name": "Rear lights", "power_w": 40, "on_in_reverse": true,
+   "actions": [
+    {"id": "on", "name": "Turn on", "where": "stop", "planned_s": 1, "stays_on": true},
+    {"id": "off", "name": "Turn off", "where": "stop", "planned_s": 1}
+   ]
+  },
+  {
+   "id": "link.earth", "name": "Earth link", "power_w": 0,
+   "actions": [
+    {"id": "send_report", "name": "Send a report", "where": "stop", "planned_s": 10}
+   ]
+  },
+  {
+   "id": "operator", "name": "Operator", "power_w": 0,
+   "actions": [
+    {"id": "wait_for_go", "name": "Wait for a go", "where": "stop", "planned_s": 60, "timeout_s": 600, "needs_go": true}
+   ]
+  },
+  {
+   "id": "navigation", "name": "Navigation", "power_w": 0,
+   "actions": [
+    {"id": "correct_position", "name": "Correct the position", "where": "stop", "planned_s": 30, "timeout_s": 120}
+   ]
+  },
+  {
+   "id": "drill.1", "name": "Drill", "power_w": 500, "planned_only": true,
+   "actions": [
+    {"id": "collect_sample", "name": "Collect a sample", "where": "stop", "planned_s": 900, "needs_go": true,
+     "values": [{"id": "depth_m", "name": "Depth", "unit": "m", "default": 0.5, "min": 0.1, "max": 1.0}]}
+   ]
+  },
+  {
+   "id": "spectrometer.1", "name": "Spectrometer", "power_w": 30, "planned_only": true,
+   "actions": [
+    {"id": "read_point", "name": "Read the surface here", "where": "stop", "planned_s": 60},
+    {"id": "start_scan", "end_action": "stop_scan", "name": "Read the surface while driving",
+     "where": "segment", "speed_m_s": 0.2, "path_accuracy_m": 0.5,
+     "values": [{"id": "every_m", "name": "One reading every", "unit": "m", "default": 1.0, "min": 0.1, "max": 50}]}
+   ]
+  },
+  {
+   "id": "trencher.1", "name": "Trencher", "power_w": 800, "planned_only": true,
+   "actions": [
+    {"id": "start_trench", "end_action": "stop_trench", "name": "Dig a trench",
+     "where": "segment", "speed_m_s": 0.05, "path_accuracy_m": 0.1, "straight": true, "needs_go": true,
+     "values": [{"id": "depth_m", "name": "Depth", "unit": "m", "default": 0.2, "min": 0.05, "max": 0.5}]}
+   ]
+  }
+ ]
+}

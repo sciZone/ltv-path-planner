@@ -1,0 +1,1973 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Vehicle file, format 2",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "type",
+  "id",
+  "name",
+  "revision",
+  "simulated",
+  "handling",
+  "changes",
+  "size",
+  "power",
+  "items",
+  "basis"
+ ],
+ "properties": {
+  "format": {
+   "const": 2
+  },
+  "type": {
+   "enum": [
+    "surface",
+    "satellite",
+    "aircraft",
+    "ground_equipment",
+    "hosted_payload",
+    "attachment"
+   ]
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,31}$"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 400
+  },
+  "revision": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 1000000.0
+  },
+  "simulated": {
+   "type": "boolean"
+  },
+  "maker": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 400
+  },
+  "model": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 400
+  },
+  "serial": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 400
+  },
+  "handling": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 400
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "revision",
+     "date",
+     "by",
+     "why"
+    ],
+    "properties": {
+     "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000.0
+     },
+     "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 10000
+  },
+  "basis": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "label",
+     "source"
+    ],
+    "properties": {
+     "label": {
+      "enum": [
+       "measured",
+       "data sheet",
+       "estimated",
+       "guessed"
+      ]
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     }
+    }
+   }
+  },
+  "size": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "mass_kg"
+   ],
+   "properties": {
+    "front_m": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 100
+    },
+    "rear_m": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 100
+    },
+    "width_m": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 100
+    },
+    "height_m": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 200
+    },
+    "mass_kg": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 1000000.0
+    },
+    "payload_max_kg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000.0
+    }
+   }
+  },
+  "mass_properties": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "configuration",
+     "mass_kg",
+     "center_of_mass_m"
+    ],
+    "properties": {
+     "configuration": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "mass_kg": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 1000000.0
+     },
+     "center_of_mass_m": {
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": -1000,
+       "maximum": 1000
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "ixx": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "iyy": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "izz": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "ixy": {
+      "type": "number",
+      "minimum": -1000000000.0,
+      "maximum": 1000000000.0
+     },
+     "ixz": {
+      "type": "number",
+      "minimum": -1000000000.0,
+      "maximum": 1000000000.0
+     },
+     "iyz": {
+      "type": "number",
+      "minimum": -1000000000.0,
+      "maximum": 1000000000.0
+     },
+     "about": {
+      "enum": [
+       "center_of_mass"
+      ]
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 200
+  },
+  "power": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [],
+   "properties": {
+    "battery_wh": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 10000000.0
+    },
+    "battery_v": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 2000
+    },
+    "min_battery_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 95
+    },
+    "electronics_w": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100000.0
+    },
+    "max_w": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "charge_w": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "solar_w": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    }
+   }
+  },
+  "radios": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "talks_to"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "talks_to": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "range_m": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1000000000.0
+     },
+     "antenna_height_m": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+     },
+     "band": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "rate_kbps": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "delay_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "lost_after_s": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10000000.0
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 200
+  },
+  "computers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "processor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "memory_mb": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "storage_gb": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "runs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "minItems": 0,
+      "maxItems": 200
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 200
+  },
+  "environment": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [],
+   "properties": {
+    "temperature_min_c": {
+     "type": "number",
+     "minimum": -273,
+     "maximum": 1000
+    },
+    "temperature_max_c": {
+     "type": "number",
+     "minimum": -273,
+     "maximum": 1000
+    },
+    "survive_min_c": {
+     "type": "number",
+     "minimum": -273,
+     "maximum": 1000
+    },
+    "survive_max_c": {
+     "type": "number",
+     "minimum": -273,
+     "maximum": 1000
+    }
+   }
+  },
+  "defaults": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [],
+   "properties": {
+    "lane_widths": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "link_lost_action": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+    }
+   }
+  },
+  "surface": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "wheelbase_m",
+    "track_m",
+    "ground_clearance_m",
+    "center_height_m",
+    "can_reverse",
+    "can_turn_in_place",
+    "cruise_m_s",
+    "careful_m_s",
+    "reverse_m_s",
+    "turn_deg_s",
+    "max_tilt_deg",
+    "turn_slope_deg",
+    "max_step_m",
+    "clearance_m",
+    "boulder_height_m",
+    "boulder_clearance_m",
+    "overhead_clearance_m",
+    "rolling",
+    "efficiency",
+    "scrub_m",
+    "best_error_m",
+    "drift_pct"
+   ],
+   "properties": {
+    "wheelbase_m": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 20
+    },
+    "track_m": {
+     "type": "number",
+     "minimum": 0.1,
+     "maximum": 20
+    },
+    "ground_clearance_m": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 5
+    },
+    "center_height_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 20
+    },
+    "wheel_radius_m": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 5
+    },
+    "wheels_driven": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "can_reverse": {
+     "type": "boolean"
+    },
+    "can_turn_in_place": {
+     "type": "boolean"
+    },
+    "turn_radius_min_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000
+    },
+    "cruise_m_s": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 10
+    },
+    "careful_m_s": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 10
+    },
+    "reverse_m_s": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 10
+    },
+    "max_speed_m_s": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 50
+    },
+    "turn_deg_s": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 180
+    },
+    "braking_m_s2": {
+     "type": "number",
+     "minimum": 0.01,
+     "maximum": 10
+    },
+    "command_timeout_s": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 10
+    },
+    "max_tilt_deg": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 45
+    },
+    "lean_per_slope": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 2
+    },
+    "turn_slope_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 45
+    },
+    "max_step_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "clearance_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "boulder_height_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "boulder_clearance_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "overhead_clearance_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "rock_stop_m": {
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 100
+    },
+    "dark_stay_min": {
+     "type": "number",
+     "minimum": 1,
+     "maximum": 10000
+    },
+    "rolling": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "efficiency": {
+     "type": "number",
+     "minimum": 0.05,
+     "maximum": 1
+    },
+    "scrub_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "best_error_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    },
+    "drift_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 50
+    },
+    "drift_per_turn_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 10
+    }
+   }
+  },
+  "satellite": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "orbit",
+    "form"
+   ],
+   "properties": {
+    "orbit": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "central_body"
+     ],
+     "properties": {
+      "central_body": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "altitude_km": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      },
+      "semi_major_axis_km": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      },
+      "eccentricity": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "inclination_deg": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 180
+      },
+      "raan_deg": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 360
+      },
+      "argument_of_perigee_deg": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 360
+      },
+      "mean_anomaly_deg": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 360
+      },
+      "epoch_utc": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      }
+     }
+    },
+    "form": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "deployed_size_m": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "pointing_error_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 180
+    },
+    "pointing_stability_deg_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "slew_deg_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "wheels": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "count"
+     ],
+     "properties": {
+      "count": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "momentum_n_m_s": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      },
+      "torque_n_m": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      }
+     }
+    },
+    "torque_rods": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "count"
+     ],
+     "properties": {
+      "count": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 100
+      },
+      "moment_a_m2": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      }
+     }
+    },
+    "propulsion": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind"
+     ],
+     "properties": {
+      "kind": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "thrust_n": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      },
+      "propellant_kg": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      },
+      "delta_v_m_s": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      }
+     }
+    },
+    "solar_arrays": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "area_m2": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      },
+      "power_w": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      }
+     }
+    },
+    "eclipse_max_min": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "keep_out_deg": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "sun": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 180
+      },
+      "earth": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 180
+      },
+      "moon": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 180
+      }
+     }
+    },
+    "ground_stations": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "minItems": 0,
+     "maxItems": 200
+    },
+    "min_elevation_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 90
+    },
+    "modes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "name"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+       },
+       "power_w": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000.0
+       }
+      }
+     },
+     "minItems": 0,
+     "maxItems": 200
+    },
+    "end_of_life": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "life_years": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      },
+      "disposal": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      }
+     }
+    }
+   }
+  },
+  "aircraft": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "airframe"
+   ],
+   "properties": {
+    "airframe": {
+     "enum": [
+      "multirotor",
+      "fixed_wing",
+      "vertical_takeoff",
+      "airship",
+      "balloon"
+     ]
+    },
+    "span_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "rotors": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "count"
+     ],
+     "properties": {
+      "count": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100
+      },
+      "diameter_m": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1000000000.0
+      }
+     }
+    },
+    "takeoff_mass_max_kg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "cruise_m_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "stall_m_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "max_speed_m_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "climb_m_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "descent_m_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "bank_max_deg": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 90
+    },
+    "altitude_max_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "altitude_above": {
+     "enum": [
+      "ground",
+      "sea_level"
+     ]
+    },
+    "endurance_min": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "range_m": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "reserve_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "wind_max_m_s": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1000000000.0
+    },
+    "rain_ok": {
+     "type": "boolean"
+    },
+    "icing_ok": {
+     "type": "boolean"
+    },
+    "takeoff": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "landing": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "geofence": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "link_lost_action": {
+     "enum": [
+      "return",
+      "land",
+      "hold",
+      "continue"
+     ]
+    },
+    "registration": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "remote_id": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    }
+   }
+  },
+  "sensor_models": {
+   "type": "object",
+   "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+   },
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kind"
+    ],
+    "properties": {
+     "kind": {
+      "enum": [
+       "camera",
+       "lidar",
+       "imu",
+       "star_tracker",
+       "wheel_odometry",
+       "contact",
+       "gps",
+       "sun_sensor",
+       "magnetometer",
+       "altimeter",
+       "airspeed",
+       "radar",
+       "temperature",
+       "other"
+      ]
+     },
+     "maker": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "part_number": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "data_sheet": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "rate_hz": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 100000
+     },
+     "power_w": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "mass_kg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "silent_after_s": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1000000.0
+     },
+     "picture_px": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 1,
+       "maximum": 100000
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "fov_across_deg": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 360
+     },
+     "fov_up_deg": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 360
+     },
+     "noise": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "near_m": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "far_m": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "smallest_rock_m": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+     },
+     "channels": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+     },
+     "points_per_turn": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000.0
+     },
+     "range_min_m": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "range_max_m": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "range_error_m": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "rotation_noise_rad_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "acceleration_noise_m_s2": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "bias_deg_h": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "bias_wander_deg_h_sqrt_h": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "random_walk_deg_sqrt_h": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "scale_error": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "error_across_arcsec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "error_about_arcsec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "sun_angle_min_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 180
+     },
+     "turn_max_deg_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "position_error_m": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "speed_error_m_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "first_fix_s": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "error_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 180
+     },
+     "range_max_ut": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "error_ut": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "error_c": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     }
+    }
+   }
+  },
+  "sensors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "model",
+     "mount",
+     "used_for"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "model": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "position_m",
+       "angles_deg"
+      ],
+      "properties": {
+       "position_m": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -1000,
+         "maximum": 1000
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "angles_deg": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "minItems": 3,
+        "maxItems": 3
+       }
+      }
+     },
+     "mount_error_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 180
+     },
+     "used_for": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "driving",
+        "hazards",
+        "position",
+        "attitude",
+        "science",
+        "overhead",
+        "view",
+        "health"
+       ]
+      },
+      "minItems": 0,
+      "maxItems": 200
+     },
+     "calibrated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "date"
+      ],
+      "properties": {
+       "date": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+       },
+       "file": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+       }
+      }
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 200
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "power_w": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "parts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+      },
+      "minItems": 0,
+      "maxItems": 200
+     },
+     "on_in_reverse": {
+      "type": "boolean"
+     },
+     "planned_only": {
+      "type": "boolean"
+     },
+     "mass_kg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "position_m",
+       "angles_deg"
+      ],
+      "properties": {
+       "position_m": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -1000,
+         "maximum": 1000
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "angles_deg": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "minItems": 3,
+        "maxItems": 3
+       }
+      }
+     },
+     "connection": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "specification": {
+      "type": "object"
+     },
+     "data_sheet": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "actions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "name",
+        "where"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+        },
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 400
+        },
+        "where": {
+         "enum": [
+          "stop",
+          "segment"
+         ]
+        },
+        "planned_s": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1000000000.0
+        },
+        "timeout_s": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1000000000.0
+        },
+        "stays_on": {
+         "type": "boolean"
+        },
+        "needs_go": {
+         "type": "boolean"
+        },
+        "end_action": {
+         "type": "string",
+         "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+        },
+        "speed_m_s": {
+         "type": "number",
+         "minimum": 0.001,
+         "maximum": 10
+        },
+        "path_accuracy_m": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 10
+        },
+        "straight": {
+         "type": "boolean"
+        },
+        "values": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "id",
+           "name",
+           "default",
+           "min",
+           "max"
+          ],
+          "properties": {
+           "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+           },
+           "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+           },
+           "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+           },
+           "default": {
+            "type": "number"
+           },
+           "min": {
+            "type": "number"
+           },
+           "max": {
+            "type": "number"
+           }
+          }
+         },
+         "minItems": 0,
+         "maxItems": 200
+        }
+       }
+      },
+      "minItems": 0,
+      "maxItems": 200
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 200
+  },
+  "attachment_points": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "position_m",
+       "angles_deg"
+      ],
+      "properties": {
+       "position_m": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -1000,
+         "maximum": 1000
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "angles_deg": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "minItems": 3,
+        "maxItems": 3
+       }
+      }
+     },
+     "mass_max_kg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "power_max_w": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "voltage_v": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "connection": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 200
+  },
+  "attachments": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "file",
+     "revision",
+     "mass_kg",
+     "power_max_w",
+     "commanded_by"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "point": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "file": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,99}\\.json$"
+     },
+     "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000.0
+     },
+     "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "position_m",
+       "angles_deg"
+      ],
+      "properties": {
+       "position_m": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -1000,
+         "maximum": 1000
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "angles_deg": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "minItems": 3,
+        "maxItems": 3
+       }
+      }
+     },
+     "mass_kg": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 1000000.0
+     },
+     "power_max_w": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "voltage_v": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "connection"
+      ],
+      "properties": {
+       "connection": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+       },
+       "rate_kbps": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000.0
+       }
+      }
+     },
+     "commanded_by": {
+      "enum": [
+       "host",
+       "owner",
+       "both"
+      ]
+     },
+     "off_when": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "minItems": 0,
+      "maxItems": 200
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 200
+  },
+  "isobus": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [],
+   "properties": {
+    "name": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [],
+     "properties": {
+      "industry_group": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 7
+      },
+      "device_class": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 127
+      },
+      "device_class_instance": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 15
+      },
+      "function": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 255
+      },
+      "function_instance": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 31
+      },
+      "ecu_instance": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 7
+      },
+      "manufacturer_code": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 2047
+      },
+      "identity_number": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 2097151
+      },
+      "self_configurable_address": {
+       "type": "boolean"
+      }
+     }
+    },
+    "values": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "place",
+       "ddi"
+      ],
+      "properties": {
+       "place": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+       },
+       "ddi": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 65535
+       },
+       "element": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4095
+       }
+      }
+     },
+     "minItems": 0,
+     "maxItems": 200
+    }
+   }
+  },
+  "hosted_payloads": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "name",
+     "file",
+     "revision",
+     "mass_kg",
+     "power_max_w",
+     "commanded_by"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.\\-]{0,47}$"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "file": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,99}\\.json$"
+     },
+     "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000.0
+     },
+     "mount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "position_m",
+       "angles_deg"
+      ],
+      "properties": {
+       "position_m": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -1000,
+         "maximum": 1000
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "angles_deg": {
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360
+        },
+        "minItems": 3,
+        "maxItems": 3
+       }
+      }
+     },
+     "mass_kg": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 1000000.0
+     },
+     "power_max_w": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "voltage_v": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000.0
+     },
+     "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "connection"
+      ],
+      "properties": {
+       "connection": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 400
+       },
+       "rate_kbps": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000.0
+       }
+      }
+     },
+     "commanded_by": {
+      "enum": [
+       "host",
+       "owner",
+       "both"
+      ]
+     },
+     "off_when": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 400
+      },
+      "minItems": 0,
+      "maxItems": 200
+     }
+    }
+   },
+   "minItems": 0,
+   "maxItems": 200
+  }
+ }
+}

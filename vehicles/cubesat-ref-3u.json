@@ -1,0 +1,397 @@
+{
+ "format": 2,
+ "type": "satellite",
+ "id": "cubesat-ref-3u",
+ "name": "Reference 3U cubesat",
+ "revision": 1,
+ "simulated": true,
+ "maker": "sci_Zone",
+ "model": "Made-up reference design",
+ "handling": "Made-up values, public",
+ "changes": [
+  {
+   "revision": 1,
+   "date": "2026-12-24",
+   "by": "Claude",
+   "why": "First version, to prove the format with a vehicle that is not an LTV."
+  }
+ ],
+ "size": {
+  "front_m": 0.05,
+  "rear_m": 0.05,
+  "width_m": 0.1,
+  "height_m": 0.34,
+  "mass_kg": 4.0
+ },
+ "mass_properties": [
+  {
+   "configuration": "stowed",
+   "mass_kg": 4.0,
+   "center_of_mass_m": [
+    0,
+    0,
+    0
+   ],
+   "ixx": 0.0419,
+   "iyy": 0.0419,
+   "izz": 0.0067,
+   "ixy": 0,
+   "ixz": 0,
+   "iyz": 0,
+   "about": "center_of_mass"
+  },
+  {
+   "configuration": "deployed",
+   "mass_kg": 4.0,
+   "center_of_mass_m": [
+    0,
+    0,
+    0
+   ],
+   "ixx": 0.0449,
+   "iyy": 0.0416,
+   "izz": 0.0094,
+   "ixy": 0,
+   "ixz": 0,
+   "iyz": 0,
+   "about": "center_of_mass"
+  },
+  {
+   "configuration": "deployed, without the hosted payload",
+   "mass_kg": 3.4,
+   "center_of_mass_m": [
+    0,
+    0,
+    -0.0194
+   ],
+   "ixx": 0.0353,
+   "iyy": 0.0321,
+   "izz": 0.0084,
+   "ixy": 0,
+   "ixz": 0,
+   "iyz": 0,
+   "about": "center_of_mass"
+  }
+ ],
+ "power": {
+  "battery_wh": 40,
+  "battery_v": 7.4,
+  "min_battery_pct": 70,
+  "electronics_w": 2.0,
+  "solar_w": 14
+ },
+ "radios": [
+  {
+   "id": "radio.uhf",
+   "name": "UHF radio",
+   "talks_to": "Ground stations",
+   "band": "UHF",
+   "rate_kbps": 9.6,
+   "lost_after_s": 86400
+  },
+  {
+   "id": "radio.s",
+   "name": "S-band transmitter",
+   "talks_to": "Ground stations",
+   "band": "S-band",
+   "rate_kbps": 1000
+  }
+ ],
+ "computers": [
+  {
+   "id": "obc",
+   "name": "Flight computer",
+   "processor": "32-bit ARM",
+   "memory_mb": 64,
+   "storage_gb": 4,
+   "runs": [
+    "cFS"
+   ]
+  },
+  {
+   "id": "adcs",
+   "name": "ADCS computer",
+   "runs": [
+    "Attitude determination and control"
+   ]
+  }
+ ],
+ "environment": {
+  "temperature_min_c": -10,
+  "temperature_max_c": 50,
+  "survive_min_c": -30,
+  "survive_max_c": 70
+ },
+ "defaults": {
+  "link_lost_action": "safe_mode"
+ },
+ "satellite": {
+  "orbit": {
+   "central_body": "Earth",
+   "altitude_km": 500,
+   "inclination_deg": 97.4
+  },
+  "form": "3U",
+  "deployed_size_m": [
+   0.1,
+   0.3,
+   0.34
+  ],
+  "pointing_error_deg": 0.5,
+  "pointing_stability_deg_s": 0.05,
+  "slew_deg_s": 1.0,
+  "wheels": {
+   "count": 3,
+   "momentum_n_m_s": 0.01,
+   "torque_n_m": 0.001
+  },
+  "torque_rods": {
+   "count": 3,
+   "moment_a_m2": 0.2
+  },
+  "solar_arrays": {
+   "area_m2": 0.068,
+   "power_w": 14
+  },
+  "eclipse_max_min": 36,
+  "keep_out_deg": {
+   "sun": 45,
+   "earth": 25,
+   "moon": 10
+  },
+  "ground_stations": [
+   "Made-up station"
+  ],
+  "min_elevation_deg": 10,
+  "modes": [
+   {
+    "id": "safe",
+    "name": "Safe",
+    "power_w": 2.0
+   },
+   {
+    "id": "idle",
+    "name": "Idle",
+    "power_w": 3.0
+   },
+   {
+    "id": "science",
+    "name": "Science",
+    "power_w": 8.0
+   },
+   {
+    "id": "downlink",
+    "name": "Downlink",
+    "power_w": 10.0
+   }
+  ],
+  "end_of_life": {
+   "life_years": 2,
+   "disposal": "Burns up in the atmosphere within 25 years"
+  }
+ },
+ "sensor_models": {
+  "star-tracker": {
+   "kind": "star_tracker",
+   "rate_hz": 4,
+   "power_w": 0.5,
+   "mass_kg": 0.1,
+   "error_across_arcsec": 10,
+   "error_about_arcsec": 70,
+   "sun_angle_min_deg": 45,
+   "turn_max_deg_s": 1
+  },
+  "sun-sensor": {
+   "kind": "sun_sensor",
+   "rate_hz": 10,
+   "fov_across_deg": 120.0,
+   "error_deg": 0.5
+  },
+  "imu": {
+   "kind": "imu",
+   "rate_hz": 100,
+   "bias_deg_h": 10,
+   "random_walk_deg_sqrt_h": 0.15
+  },
+  "magnetometer": {
+   "kind": "magnetometer",
+   "rate_hz": 10,
+   "range_max_ut": 100,
+   "error_ut": 0.1
+  },
+  "gps": {
+   "kind": "gps",
+   "rate_hz": 1,
+   "position_error_m": 10,
+   "speed_error_m_s": 0.1,
+   "first_fix_s": 90
+  }
+ },
+ "sensors": [
+  {
+   "id": "star_tracker",
+   "name": "Star tracker",
+   "model": "star-tracker",
+   "mount": {
+    "position_m": [
+     0,
+     0.05,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     90.0
+    ]
+   },
+   "used_for": [
+    "attitude"
+   ],
+   "mount_error_deg": 0.02
+  },
+  {
+   "id": "sun_front",
+   "name": "Sun sensor front",
+   "model": "sun-sensor",
+   "mount": {
+    "position_m": [
+     0.05,
+     0,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "attitude"
+   ]
+  },
+  {
+   "id": "sun_rear",
+   "name": "Sun sensor rear",
+   "model": "sun-sensor",
+   "mount": {
+    "position_m": [
+     -0.05,
+     0,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     180.0
+    ]
+   },
+   "used_for": [
+    "attitude"
+   ]
+  },
+  {
+   "id": "imu",
+   "name": "IMU",
+   "model": "imu",
+   "mount": {
+    "position_m": [
+     0,
+     0,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "attitude"
+   ]
+  },
+  {
+   "id": "magnetometer",
+   "name": "Magnetometer",
+   "model": "magnetometer",
+   "mount": {
+    "position_m": [
+     0,
+     0,
+     -0.12
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "attitude"
+   ]
+  },
+  {
+   "id": "gps",
+   "name": "GPS receiver",
+   "model": "gps",
+   "mount": {
+    "position_m": [
+     0,
+     0,
+     0.05
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "position"
+   ]
+  }
+ ],
+ "items": [],
+ "hosted_payloads": [
+  {
+   "id": "payload-ref-camera",
+   "name": "Reference camera payload",
+   "owner": "Made-up customer",
+   "file": "payload-ref-camera.json",
+   "revision": 1,
+   "mount": {
+    "position_m": [
+     0,
+     0,
+     0.11
+    ],
+    "angles_deg": [
+     0,
+     0,
+     0
+    ]
+   },
+   "mass_kg": 0.6,
+   "power_max_w": 5,
+   "voltage_v": 5,
+   "data": {
+    "connection": "RS-422",
+    "rate_kbps": 1000
+   },
+   "commanded_by": "both",
+   "off_when": [
+    "Battery below 75%",
+    "Safe mode"
+   ]
+  }
+ ],
+ "basis": {
+  "mass_properties.*": {
+   "label": "estimated",
+   "source": "Worked out from the made-up sizes and masses"
+  },
+  "*": {
+   "label": "guessed",
+   "source": "Made up, of a usual size for a 3U cubesat"
+  }
+ }
+}

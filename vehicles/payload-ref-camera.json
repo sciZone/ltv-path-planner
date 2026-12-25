@@ -1,0 +1,105 @@
+{
+ "format": 2,
+ "type": "hosted_payload",
+ "id": "payload-ref-camera",
+ "name": "Reference camera payload",
+ "revision": 1,
+ "simulated": true,
+ "maker": "Made-up customer",
+ "model": "Made-up reference design",
+ "handling": "Made-up values, public",
+ "changes": [
+  {
+   "revision": 1,
+   "date": "2026-12-24",
+   "by": "Claude",
+   "why": "First version."
+  }
+ ],
+ "size": {
+  "front_m": 0.05,
+  "rear_m": 0.05,
+  "width_m": 0.1,
+  "height_m": 0.1,
+  "mass_kg": 0.6
+ },
+ "power": {
+  "electronics_w": 1.0,
+  "max_w": 5.0
+ },
+ "radios": [
+  {
+   "id": "radio.x",
+   "name": "X-band transmitter",
+   "talks_to": "The payload owner's station",
+   "band": "X-band",
+   "rate_kbps": 10000
+  }
+ ],
+ "computers": [
+  {
+   "id": "payload_computer",
+   "name": "Payload computer",
+   "processor": "64-bit ARM",
+   "memory_mb": 4096,
+   "storage_gb": 64,
+   "runs": [
+    "Picture processing"
+   ]
+  }
+ ],
+ "sensor_models": {
+  "thermometer": {
+   "kind": "temperature",
+   "rate_hz": 1,
+   "error_c": 0.5
+  }
+ },
+ "sensors": [
+  {
+   "id": "detector_temperature",
+   "name": "Detector temperature",
+   "model": "thermometer",
+   "mount": {
+    "position_m": [
+     0,
+     0,
+     0
+    ],
+    "angles_deg": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "used_for": [
+    "health"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "camera",
+   "name": "Earth camera",
+   "power_w": 4.0,
+   "specification": {
+    "ground_pixel_m": 30,
+    "field_of_view_deg": 5
+   },
+   "actions": [
+    {
+     "id": "take_picture",
+     "name": "Take a picture",
+     "where": "stop",
+     "planned_s": 2
+    }
+   ]
+  }
+ ],
+ "basis": {
+  "*": {
+   "label": "guessed",
+   "source": "Made up, of a usual size for a small payload"
+  }
+ }
+}

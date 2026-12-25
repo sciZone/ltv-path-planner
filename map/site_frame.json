@@ -1,0 +1,31 @@
+{
+ "source": "NASA GSFC PGDA LOLA 5 m/px Site01 (connecting ridge), Barker et al. 2021, doi:10.1016/j.pss.2020.105119",
+ "crs": "IAU_2015:30135",
+ "proj": "+proj=stere +lat_0=-90 +lon_0=0 +k=1 +x_0=0 +y_0=0 +R=1737400 +units=m +no_defs",
+ "lander_map_xy": [
+  -11302.5,
+  -12222.5
+ ],
+ "lander_elevation_m": 1957.73046875,
+ "sim_to_map": "map_X = X0 - x; map_Y = Y0 - y; elevation = Z0 + z",
+ "near": {
+  "file": "dem/site01_near_5m.tif",
+  "x0": -11905.0,
+  "y0": -11620.0,
+  "res": 5.0,
+  "size": [
+   240,
+   240
+  ]
+ },
+ "far": {
+  "file": "dem/site01_far_100m.tif",
+  "x0": -19000.0,
+  "y0": -4000.0,
+  "res": 100.0,
+  "size": [
+   160,
+   160
+  ]
+ }
+}
