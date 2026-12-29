@@ -3,7 +3,7 @@
  "type": "satellite",
  "id": "cubesat-ref-3u",
  "name": "Reference 3U cubesat",
- "revision": 1,
+ "revision": 2,
  "simulated": true,
  "maker": "sci_Zone",
  "model": "Made-up reference design",
@@ -14,6 +14,12 @@
    "date": "2026-12-24",
    "by": "Claude",
    "why": "First version, to prove the format with a vehicle that is not an LTV."
+  },
+  {
+   "revision": 2,
+   "date": "2026-12-29",
+   "by": "Claude, for Andrew Santangelo",
+   "why": "Star tracker error across the line of sight: 30 arcseconds instead of 10. A made-up value for demonstrations, not that of a product."
   }
  ],
  "size": {
@@ -196,7 +202,7 @@
    "rate_hz": 4,
    "power_w": 0.5,
    "mass_kg": 0.1,
-   "error_across_arcsec": 10,
+   "error_across_arcsec": 30,
    "error_about_arcsec": 70,
    "sun_angle_min_deg": 45,
    "turn_max_deg_s": 1
