@@ -9,10 +9,9 @@ change. **Don't rely on it for a real vehicle without checks of your own.**
 
 ## Install and start
 
-1. Download `ltv_path_planner.zip` from the
-   [releases](https://github.com/sciZone/ltv-path-planner/releases). Don't unpack it.
+1. Download this repository (Code, then Download ZIP) and unpack it.
 2. In QGIS: Plugins > Manage and Install Plugins > Install from ZIP.
-3. Download this repository too (Code, then Download ZIP) and unpack it, for the sample map.
+3. Choose `download/ltv_path_planner.zip` from the unpacked folder.
 4. Open the sample map, `map/shackleton_ridge_site.qgs`, then Plugins > LTV Path Planner.
 
 The plugin uses only what comes with QGIS. It works with the sample map only, so far.
@@ -87,6 +86,7 @@ beacons in the panel (`route.Beacon` is ready for them).
 | `plan_format/` | The plan format, a draft |
 | `map/` | The sample map |
 | `docs/` | The user guide |
+| `download/` | The plugin, ready to install. Made with `make_zip.py`. |
 
     python3 -m pytest test     # needs numpy, pillow, pytest, jsonschema
 
