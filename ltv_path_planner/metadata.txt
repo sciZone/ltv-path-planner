@@ -2,7 +2,7 @@
 name=LTV Path Planner
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
-version=0.6.2
+version=0.6.3
 description=Plan where a lunar rover drives and what it does there
 about=Set stops and work on a map of the Moon, find safe routes for the vehicle, choose what happens when something goes wrong, and write the plan for the vehicle. It works with the sample map of a lunar south pole site in the map folder of the source code: download it from the repository and open it first. Other maps are not supported yet. Needs nothing beyond what comes with QGIS. The vehicle and its numbers are simulated. By sci_Zone, Inc.
 author=sci_Zone, Inc.
@@ -14,5 +14,7 @@ license=GPL-2.0-or-later
 tags=moon,lunar,rover,path planning,route,terrain
 category=Plugins
 icon=icon.svg
+changelog=0.6.3: Start from the crater trip adds the drilling, and backs in at the drill site.
+    A warning when a stop is named after an instrument, such as Drill site, and has no work for it.
 experimental=True
 deprecated=False

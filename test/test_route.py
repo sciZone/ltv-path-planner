@@ -15,7 +15,7 @@ from route.vehicle_file import PLACES, put
 from route import (Area, Beacon, Obstacle, Operation, Options, Plan, PlanError, Site, Stop, Terrain,
                    Vehicle, VehicleError, add_fixes, export, find_routes, without_fixes)
 from route.geometry import bearing, inside, nearest
-from route.plan import check_faults, fingerprint, saved_routes
+from route.plan import check_faults, fingerprint, first_trip, saved_routes
 from route.planner import make_primary, stops_of
 
 FLAT = Terrain(np.zeros((60, 60)), -50.0, 250.0, 5.0)
@@ -666,3 +666,32 @@ def test_vehicle_file(vehicle):
     assert mine.revision == vehicle.revision + 1 and not mine.is_guess("limits.max_tilt_deg")
     with pytest.raises(VehicleError):
         vehicle.changed("limits.max_tilt_deg", 90)
+
+
+def test_the_first_trip_drills_and_can_be_driven(vehicle, terrain, site):
+    stops = first_trip(at(8, 0), at(120, 0), vehicle)
+    work = stops[1].operations[0]
+    assert (work.item, work.action, work.needs_go) == ("drill.1", "collect_sample", True)
+    assert work.values == {"depth_m": 0.5} and work.planned_s == 900
+    routes = find_routes(vehicle, site, terrain, stops)
+    assert routes[0].problems == [] and not any("has no work" in w for w in routes[0].warnings)
+    data, notes = export(Plan("Crater trip", stops=stops), routes, vehicle, site)
+    there = next(f["properties"] for f in data["features"] if f["properties"].get("name") == "Drill site")
+    assert there["drive"] == "reverse" and there["events"][0]["item"] == "drill.1"
+    assert not any("has no work" in n for n in notes)
+
+
+def test_a_drill_site_without_drilling_is_pointed_out(vehicle):
+    stops = [Stop("Pad", 10, 50), Stop("Drill site", 60, 50, operations=[
+        Operation("navigation", "correct_position", planned_s=30)]), Stop("Old drills", 80, 50)]
+    routes = find_routes(vehicle, field(), FLAT, stops, Options(alternates=0))
+    found = [w for w in routes[0].warnings if "has no work" in w]
+    assert len(found) == 1 and "Drill site has no work for the drill" in found[0]
+    plan = Plan("x", stops=stops)
+    plan.faults["obstacle"] = [["hold", 0]]
+    notes = export(plan, routes, vehicle, field())[1]
+    assert found[0] in notes
+
+
+def test_the_first_trip_without_a_drill():
+    assert first_trip((0, 0), (9, 9))[1].operations == []

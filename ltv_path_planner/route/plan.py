@@ -17,8 +17,8 @@ from datetime import datetime, timezone
 import numpy as np
 
 from .geometry import Area, edges, inside
-from .planner import (FIX_NAME, Fix, Operation, Options, PlanError, Point, Route, Stop,
-                      fix_operation)
+from .planner import (FIX_NAME, NO_WORK, Fix, Operation, Options, PlanError, Point, Route, Stop,
+                      fix_operation, usual_operation, without_its_work)
 
 DRAFT = "ltv-planner-draft-1"
 MOON = "+proj=stere +lat_0=-90 +lon_0=0 +k=1 +x_0=0 +y_0=0 +R=1737400 +units=m +no_defs"
@@ -89,6 +89,17 @@ class Plan:
             return cls(**data)
         except (OSError, json.JSONDecodeError, KeyError, TypeError, AttributeError) as error:
             raise PlanError("Cannot read this plan: %s" % error) from error
+
+
+def first_trip(pad, drill, vehicle=None):
+    """The stops of a first plan: back in at the drill site, drill, and back in at the pad."""
+    there = Stop("Drill site", *drill)
+    for item, action in vehicle.actions("stop") if vehicle else ():
+        if (item["id"].split(".")[0], action["id"]) == ("drill", "collect_sample"):
+            there = replace(there, arrive="back_in", operations=[usual_operation(item, action)])
+            break
+    return [Stop("Parking pad", *pad, safe=True), there,
+            Stop("Parking pad", *pad, arrive="back_in", safe=True)]
 
 
 def saved_routes(path):
@@ -270,6 +281,7 @@ def export(plan, routes, vehicle, site, site_id="shackleton-ridge-1"):
     if not any(s.safe for s in plan.stops):
         features[0]["properties"]["safe_point"] = True
         notes.append("No stop is marked as a safe place, so the LTV would go back to the start.")
+    notes += [NO_WORK % (s.name, item.lower()) for s, item in without_its_work(plan.stops, vehicle)]
 
     left_out, slower, short = 0, False, []
     for number, route in enumerate(routes[1:], 1):

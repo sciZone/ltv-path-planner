@@ -22,7 +22,7 @@ from .dialogs import AREA_KINDS, AreaDialog, OperationDialog, choice, number
 from .overlay import ROUTE_COLORS, ClickTool, PlanOverlay
 from .route import (Area, Plan, PlanError, Site, Stop, Vehicle, VehicleError, add_fixes,
                     export, find_routes, make_primary, without_fixes)
-from .route.plan import (FAULTS, RESPONSES, allowed_responses, check_faults, fingerprint,
+from .route.plan import (FAULTS, RESPONSES, allowed_responses, check_faults, fingerprint, first_trip,
                          saved_routes, slug)
 from .route.search import Cancelled
 
@@ -574,20 +574,20 @@ class PlannerPanel(QDockWidget):
         self.fill_stops(len(self.plan.stops) - 1)
 
     def crater_trip(self):
-        """A first plan to change: to the drill site and back in at the pad."""
+        """A first plan to change: drill at the drill site, and back in at the pad."""
         try:
             places = moon_map.read_site()[1]
             pad, drill = places["Parking pad"], places["Drill site"]
         except (PlanError, KeyError):
             self.say("Open the Moon map first: the parking pad and drill site are not here.", True)
             return
-        self.plan.stops = [Stop("Parking pad", *pad, safe=True), Stop("Drill site", *drill),
-                           Stop("Parking pad", *pad, arrive="back_in", safe=True)]
+        self.plan.stops = first_trip(pad, drill, self.vehicle)
         if self.plan.name == Plan().name:
             self.plan.name = "Crater trip"
         self.changed()
         self.fill()
-        self.say("Three stops added. Next: the Routes tab, then Find routes.")
+        self.say(("Three stops added, with drilling at the drill site. It waits for a person's go. "
+                  if self.plan.stops[1].operations else "Three stops added. ") + "Next: the Routes tab, then Find routes.")
 
     def fill_saved(self):
         self.saved_menu.clear()

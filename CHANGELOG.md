@@ -1,5 +1,12 @@
 # Changes
 
+## 0.6.3
+
+- "Start from the crater trip" adds the drilling, and backs in at the drill site. Before,
+  the plan had no work there, and the vehicle drove on at once.
+- A warning when a stop is named after an instrument, such as "Drill site", and has no work
+  for it: on the Routes tab and again when you export.
+
 ## 0.6.2
 
 - The made-up star trackers in the vehicle files now have an error of 30 arcseconds

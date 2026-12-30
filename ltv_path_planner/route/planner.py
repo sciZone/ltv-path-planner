@@ -9,6 +9,7 @@ grid, and a grid alone is not proof.
 
 import copy
 import math
+import re
 from dataclasses import dataclass, field, replace
 
 import numpy as np
@@ -702,6 +703,8 @@ class _Planner:
             route.warnings.append(
                 "It turns in place on a %.0f° slope %s. The simulated LTV slides there."
                 % (steep, self.place(route, point)))
+        for stop, item in without_its_work(self.stops, v):
+            route.warnings.append(NO_WORK % (stop.name, item.lower()))
         for k, stop in enumerate(self.stops):
             for op in stop.operations + stop.on_the_way:
                 if v.items.get(op.item, {}).get("planned_only"):
@@ -836,6 +839,25 @@ def only_fix(s):
 def stops_of(route):
     """The numbers of the stops on it. An alternate leaves out those only for a fix."""
     return [p.stop for p in route.points if p.stop is not None]
+
+
+def usual_operation(item, action):
+    """This work with the settings that the vehicle file gives for it."""
+    return Operation(item["id"], action["id"], {v["id"]: v["default"] for v in action.get("values", ())},
+                     action.get("planned_s", 0), action.get("needs_go", False))
+
+
+def without_its_work(stops, vehicle):
+    """(stop, item) for each stop that is named after an item of the vehicle, such as
+    "Drill site", and does not use it. The vehicle drives on from there at once."""
+    names = {i["name"]: i["id"] for i, _ in vehicle.actions("stop")}
+    return [(s, name) for s in stops for name, item in names.items()
+            if re.search(r"\b%s\b" % re.escape(name), s.name, re.IGNORECASE)
+            and all(o.item != item for o in s.operations)]
+
+
+NO_WORK = ("%s has no work for the %s: the vehicle only stops there and drives on. Add it under "
+           "\"Work at this stop\" if you want it.")
 
 
 def without_fixes(stops):
